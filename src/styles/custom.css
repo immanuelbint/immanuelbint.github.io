@@ -1,0 +1,21 @@
+/* Accent matches the blue used on immanuelbint.com (#1d4ed8). */
+:root {
+  --sl-color-accent-low: #172554;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #bfdbfe;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbeafe;
+  --sl-color-accent: #1d4ed8;
+  --sl-color-accent-high: #1e3a8a;
+}
+
+/* Home page: a smaller headline so the content starts on the first screen. */
+.hero {
+  padding-block: 3rem 2.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+}

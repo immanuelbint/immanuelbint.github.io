@@ -1,10 +1,20 @@
 {
-  "scripts": {
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+  "name": "immanuelbint-docs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "devDependencies": {
-    "vitepress": "^1.6.3"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "starlight-blog": "^0.31.1"
   }
 }
