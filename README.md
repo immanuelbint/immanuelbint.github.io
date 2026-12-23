@@ -1,66 +1,33 @@
-# 👋 Welcome to My Docs
+# docs.immanuelbint.com
 
-> Personal knowledge base & portfolio by **Immanuel Bintang**  
-> Focused on DevOps, System Administration, Infrastructure, and CLI practices.
+Source for my docs and blog, built with [Astro Starlight](https://starlight.astro.build) and [starlight-blog](https://github.com/HiDeoo/starlight-blog).
 
-![GitHub repo size](https://img.shields.io/github/repo-size/immanuelbint/immanuelbint.github.io?style=flat-square)
-![Last updated](https://img.shields.io/badge/last_update-Jan_2026-blue?style=flat-square)
+## Run it locally
 
+Needs Node.js 22.23.4 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes the site to `dist/`, and `npm run preview` serves that build.
+
+## Add a page
+
+Create a Markdown file in a folder under `src/content/docs/`, such as `linux/` or `cheatsheets/`. It needs a `title` and shows up in the sidebar and on the home page on its own. To add a new section, create the folder and list it in `src/sections.mjs`.
+
+```md
 ---
-
-## Overview
-
-This documentation is my way to:
-
-- **Reconnect ideas** across projects and time
-- **Learn in public** and improve my technical writing
-- Provide a practical **reference** for myself and others
-- Build a portfolio aligned with my **goal to work abroad**
-
-> *Think of this like my second brain. Only cleaner and version-controlled.*
-
+title: Page title
+description: One sentence for search results.
 ---
+```
 
-## Sections
+Blog posts go in `src/content/docs/blog/` and also need a `date`. Add `draft: true` to keep a page out of the published site.
 
-### Platform
-Systems, monitoring, and hardening:
-- [Linux Admin](/platform/linux-admin/)
-- [Networking](/platform/networking/)
-- [Monitoring](/platform/monitoring/)
-- [Security](/platform/security/)
-- [Storage](/platform/storage/)
-- [Big Data](/platform/bigdata/)
+If you rename or delete a page, update `legacy-redirects.mjs` too. The build fails when a redirect points to a missing page.
 
-### DevOps
-Practical automation & infra as code:
-- [Infrastructure as Code](/devops/iac/)
-- [Containers](/devops/containers/)
-- [Automation Scripts](/devops/automation/)
+## Deploy
 
-### References
-Quick-access technical command notes:
-- [CLI Tools](/references/)
-
----
-
-## Contact
-
-Feel free to [reach out here](/contact/) for questions, collab, or feedback.
-
----
-
-## Roadmap (Coming Soon)
-
-I'll continue expanding topics like:
-
-- Kubernetes & GitOps
-- Observability (Prometheus, Grafana)
-- Secure CI/CD
-- Windows Server automation
-- Terraform modules & Tofu
-
----
-
-Thanks for visiting 🙌  
-— *Immanuel*
+GitHub Actions builds every pull request and publishes `main` to GitHub Pages.

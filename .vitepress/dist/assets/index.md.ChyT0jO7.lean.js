@@ -1,1 +1,0 @@
-import{_ as a,c as o,o as i,ag as t}from"./chunks/framework.Bw-5EFTY.js";const p=JSON.parse('{"title":"👋 Welcome to My Docs","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),r={name:"index.md"};function n(l,e,s,c,m,d){return i(),o("div",null,e[0]||(e[0]=[t("",28)]))}const u=a(r,[["render",n]]);export{p as __pageData,u as default};

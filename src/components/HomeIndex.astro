@@ -1,0 +1,172 @@
+---
+import { getCollection } from 'astro:content';
+import { sections } from '../sections.mjs';
+import { pagesIn } from '../pages-in.ts';
+
+const docs = await getCollection('docs', ({ data }) => import.meta.env.DEV || !data.draft);
+
+// Each list stops here and links to its overview page, so the home page stays short.
+const MAX_GUIDES = 4;
+const MAX_COMMANDS = 12;
+
+const guides = (
+  await Promise.all(sections.map(async (section) => ({ ...section, pages: await pagesIn(section.dir) })))
+).filter((section) => section.pages.length > 0);
+const commands = await pagesIn('cheatsheets');
+
+const posts = docs
+  .flatMap(({ id, data }) =>
+    id.startsWith('blog/') && data.date ? [{ href: `/${id}/`, title: data.title, date: data.date }] : [],
+  )
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 3);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="home not-content">
+  {
+    commands.length > 0 && (
+      <section>
+        <h2>Look up a command</h2>
+        <ul class="commands">
+          {commands.slice(0, MAX_COMMANDS).map((page) => (
+            <li>
+              <a href={page.href}>{page.label}</a>
+            </li>
+          ))}
+          {commands.length > MAX_COMMANDS && (
+            <li>
+              <a href="/cheatsheets/">All {commands.length} →</a>
+            </li>
+          )}
+        </ul>
+      </section>
+    )
+  }
+
+  <section id="guides">
+    <h2>Guides</h2>
+    {
+      guides.map((section) => (
+        <div class="row">
+          <div>
+            <h3>
+              <a href={`/${section.dir}/`}>{section.label}</a>
+            </h3>
+            <p>{section.blurb}</p>
+          </div>
+          <ul>
+            {section.pages.slice(0, MAX_GUIDES).map((page) => (
+              <li>
+                <a href={page.href}>{page.label}</a>
+              </li>
+            ))}
+            {section.pages.length > MAX_GUIDES && (
+              <li>
+                <a class="more" href={`/${section.dir}/`}>
+                  All {section.pages.length} guides →
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section>
+        <h2>Latest posts</h2>
+        <ul class="posts">
+          {posts.map((post) => (
+            <li>
+              <a href={post.href}>{post.title}</a>
+              <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</div>
+
+<style>
+  .home {
+    display: grid;
+    gap: 3.5rem;
+  }
+  h2 {
+    font-size: var(--sl-text-h4);
+    margin-bottom: 1rem;
+  }
+  h3 {
+    font-size: var(--sl-text-base);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  p,
+  time {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  a {
+    color: var(--sl-color-gray-1);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  h3 a {
+    color: inherit;
+  }
+  .more {
+    color: var(--sl-color-text-accent);
+  }
+  .commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .commands a {
+    display: block;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .commands a:hover {
+    border-color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .row {
+    display: grid;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .row ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .posts li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  @media (min-width: 50rem) {
+    .row {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+</style>

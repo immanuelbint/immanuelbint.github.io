@@ -1,0 +1,59 @@
+---
+// Overview page for each section, such as /aws/. New pages are listed automatically.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { cheatsheets, sections } from '../sections.mjs';
+import { pagesIn } from '../pages-in.ts';
+
+export function getStaticPaths() {
+  return [...sections, cheatsheets].map((section) => ({
+    params: { section: section.dir },
+    props: section,
+  }));
+}
+
+const { dir, label, blurb } = Astro.props;
+const pages = await pagesIn(dir);
+---
+
+<StarlightPage
+  frontmatter={{ title: label, description: blurb, editUrl: false, tableOfContents: false, prev: false, next: false }}
+>
+  <p>{blurb}.</p>
+  <ul class="overview not-content">
+    {
+      pages.map((page) => (
+        <li>
+          <a href={page.href}>{page.label}</a>
+          {page.description && <p>{page.description}</p>}
+        </li>
+      ))
+    }
+  </ul>
+</StarlightPage>
+
+<style>
+  .overview {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+  }
+  li {
+    padding-block: 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  a {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  li p {
+    margin-top: 0.25rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>
