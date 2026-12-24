@@ -22,6 +22,25 @@ sed -i.bak 's/^SELINUX=disabled/SELINUX=permissive/' /etc/selinux/config
 
 Start with `permissive` when SELinux was disabled. Files need new labels first, and going straight to `enforcing` can stop the server from booting.
 
+Print the first line, or a range of lines:
+
+```bash
+sed -n '1p' file.txt
+sed -n '2,3p' file.txt
+```
+
+Skip the first line, such as a CSV header:
+
+```bash
+sed '1d' file.txt
+```
+
+Replace text. Without `g`, only the first match on each line changes:
+
+```bash
+sed 's/banana/mango/g' file.txt
+```
+
 Delete line containing specific pattern
 
 ```bash
