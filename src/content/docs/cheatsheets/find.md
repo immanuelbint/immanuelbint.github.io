@@ -108,6 +108,16 @@ removed '/data/logs/old.log.2023'
   - `-exec rm -v {} \;`: Executes `rm -v` (verbose delete) on each matched file.
   - `{}` represents the matched file, and `\;` terminates the `-exec` command.
 
+To only delete files, `-delete` is shorter. List the matches first:
+```bash
+find /data -type f -name "*.txt"
+find /data -type f -name "*.txt" -delete
+```
+
+:::danger
+Put `-delete` last. `find` reads its options from left to right, so `find /data -delete -name "*.txt"` deletes everything in `/data`.
+:::
+
 ### 6. Saving Find Output to a File
 Redirect the search results to a file:
 ```bash
